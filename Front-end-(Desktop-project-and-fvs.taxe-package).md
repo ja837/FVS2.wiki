@@ -6,7 +6,7 @@ Used to set the title, icons and size of the desktop window. Our TaxeGame is cal
 
 # LibGdx components
 ## Screens
-Screens span the whole window, the current screen is set via TaxeGame, and this screen has a render() method which is called every frame. Our first screen, MainMenuScreen is very simple, two rectangles, one of them exits the game, the other changes the screen to GameScreen, which is the only screen used to play the game.
+Screens span the whole window, the current screen is set via TaxeGame, and this screen has a render() method which is called every frame. Our first screen, MainMenuScreen is very simple. One of them changes the screen to InstructionsScreen, which displays the instructions to the player, the other changes the screen to GameScreen, which is the only screen used to play the game.
 
 ## Actors
 Actors are the view components in libgdx. Which in our use case is mainly for buttons and images. Actors have built in functionality for handling clicks and mouse hover events which we have used.
