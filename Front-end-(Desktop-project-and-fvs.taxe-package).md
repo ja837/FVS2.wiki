@@ -36,7 +36,7 @@ Very straight-forward. In the constructor the constructor of Image is called wit
 More complex custom actor. Constructor takes Train as an argument from where we get the paths to the left and right images of that train, these images are stored as Drawable in this class to enable the trains in the game to face either left or right.
 Around the actor the bounds (as a Rectangle) are being constantly updated to enable collision detection.
 This class is also responsible for knowing and updating the facing direction of the train.
-### StopActor and StopSignActor
+### StopActor, StopSignActor and GasPumpActor
 The most straight-forward actors. They are only responsible for showing a picture, and do not need to handle clicks etc.
 
 
