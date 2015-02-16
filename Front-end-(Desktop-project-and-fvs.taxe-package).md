@@ -36,11 +36,13 @@ Very straight-forward. In the constructor the constructor of Image is called wit
 More complex custom actor. Constructor takes Train as an argument from where we get the paths to the left and right images of that train, these images are stored as Drawable in this class to enable the trains in the game to face either left or right.
 Around the actor the bounds (as a Rectangle) are being constantly updated to enable collision detection.
 This class is also responsible for knowing and updating the facing direction of the train.
+### StopActor and StopSignActor
+The most straight-forward actors. They are only responsible for showing a picture, and do not need to handle clicks etc.
 
 
 ## fvs.taxe.controller
 ### Context
-This is created in the TaxeGame class, and passed through to all of the controllers. It is basically a global state that stores the most crucial objects in it like Game (gameLogic), Skin, TaxeGame, Stage and RouteController and TopBarController. This class is create for accessing things that are used in many places, but we've been very cautious about adding things to it to not make it a badly designed God class.
+This is created in the TaxeGame class, and passed through to all of the controllers. It is basically a global state that stores the most crucial objects in it like Game (gameLogic), Skin, TaxeGame, Stage and RouteController and InfoController. This class is create for accessing things that are used in many places, but we've been very cautious about adding things to it to not make it a badly designed God class.
 
 I would argue the following are justified in being in the class because of their extensive use in a wide variety of locations:
 
@@ -49,7 +51,7 @@ I would argue the following are justified in being in the class because of their
 * Skin - Dialogs, buttons and tooltips all need access to the skin file to define their colouring and fonts, we used the default libgdx skin
 * Game - Game is a singleton. My reasoning behind adding this to the context class rather than letting callers get access to it via its getInstance() was to reduce calls to that method, although this doesn’t stop the class being a singleton, it has made it easier to refactor Game into a normal class, which we like to think we would have done if we had more time.
 
-The two controllers which are stored in Context do have reasons for being there, but it is still a bit of a code smell. TopBarController is in Context because it contains a method for giving feedback to the user (the text which appears in the top bar for ~1 second and then fades), which is used in a variety of places: goal completion, clicking an invalid route, changing the turn, showing the speed of a train. 
+The two controllers which are stored in Context do have reasons for being there, but it is still a bit of a code smell. InfoController is in Context because it contains two methods for giving feedback to the user (the dialogs which appear in the right bar and the dialog message which appears at the top). These are used in a variety of places: goal completion, clicking an invalid route, changing the turn, showing the speed of a train as well as junction failure, border control and goal completion.
 
 The other controller stored is RouteController:
 Currently the station actor has a click listener which opens a dialog asking which train you want to manage, the train buttons in this dialog have click listeners attached to launch the train’s manage dialog. Then if you click the route button, it informs the RouteController to begin routing mode.
